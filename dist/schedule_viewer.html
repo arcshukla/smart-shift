@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartShift Schedule Viewer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f9fc;
+      --panel: #ffffff;
+      --text: #1f2933;
+      --muted: #546a7b;
+      --border: #e1e7ef;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      --accent: #2f7de1;
+      --radius: 12px;
+      --gap: 12px;
+      --chip: #eef3fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 20%, #f1f6ff, #f7f9fc 35%), var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 32px clamp(18px, 3vw, 42px) 48px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    p.topline { margin: 0 0 20px; color: var(--muted); }
+    
+    /* Filters and Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 150px;
+      flex: 1;
+    }
+    .control-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    select, input[type="date"] {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    select:hover, input[type="date"]:hover {
+      border-color: var(--accent);
+    }
+    select:focus, input[type="date"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(47, 125, 225, 0.1);
+    }
+    
+    .view-toggle {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+      align-items: center;
+    }
+    .view-toggle button {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .view-toggle button.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .view-toggle button:hover:not(.active) {
+      background: var(--chip);
+      border-color: var(--accent);
+    }
+    
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    
+    /* Card View */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--gap);
+    }
+    .day {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 10px 12px 14px;
+      background: #f9fbff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .day-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .day-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .day-header span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .shift {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      position: relative;
+      overflow: hidden;
+    }
+    .shift::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--color, #eef3fb);
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .shift strong {
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 30px;
+      background: var(--chip);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    
+    /* Timeline View */
+    .timeline-view {
+      display: none;
+      overflow-x: auto;
+    }
+    .timeline-view.active {
+      display: block;
+    }
+    .timeline-container {
+      min-width: 1200px;
+      background: var(--panel);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .timeline-header {
+      display: grid;
+      grid-template-columns: 200px repeat(7, 1fr);
+      border-bottom: 2px solid var(--border);
+      background: #f9fbff;
+    }
+    .timeline-header-cell {
+      padding: 12px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-right: 1px solid var(--border);
+    }
+    .timeline-header-cell:first-child {
+      text-align: left;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .timeline-header-cell:last-child {
+      border-right: none;
+    }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 200px repeat(7, 1fr);
+      border-bottom: 1px solid var(--border);
+      min-height: 60px;
+    }
+    .timeline-row:hover {
+      background: #f9fbff;
+    }
+    .timeline-employee {
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+      border-right: 2px solid var(--border);
+      background: var(--panel);
+      position: sticky;
+      left: 0;
+      z-index: 2;
+    }
+    .timeline-day {
+      position: relative;
+      border-right: 1px solid var(--border);
+      padding: 4px;
+      min-height: 60px;
+    }
+    .timeline-day:last-child {
+      border-right: none;
+    }
+    .timeline-shift {
+      position: absolute;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 1;
+    }
+    .timeline-shift:hover {
+      z-index: 10;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .timeline-shift-tooltip {
+      position: absolute;
+      background: rgba(0,0,0,0.9);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      pointer-events: none;
+      z-index: 1000;
+      white-space: nowrap;
+      display: none;
+    }
+    
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .legend li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.9;
+    }
+    
+    #error {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #f3c7c7;
+      background: #fff5f5;
+      color: #9c1f1f;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SmartShift Schedule Viewer</h1>
+    <p class="topline">Interactive schedule viewer with filtering and weekly timeline view</p>
+  </header>
+
+  <div class="controls" id="controls">
+    <div class="control-group">
+      <label>Employee</label>
+      <select id="filterEmployee">
+        <option value="">All Employees</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label>Shift</label>
+      <select id="filterShift">
+        <option value="">All Shifts</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label>Date</label>
+      <input type="date" id="filterDate" />
+    </div>
+    <div class="view-toggle">
+      <button id="viewCards" class="active">Card View</button>
+      <button id="viewTimeline">Timeline View</button>
+    </div>
+  </div>
+
+  <div class="card" id="content">Loading schedule…</div>
+  <div id="error"></div>
+
+  <script>
+    const FILES = {
+      schedule: "./schedule.csv",
+      employees: "./employees.csv",
+      shifts: "./shifts.csv",
+    };
+
+    const shiftColors = {
+      SHIFT001: "#2f7de1",
+      SHIFT002: "#f59e0b",
+      SHIFT003: "#8b5cf6",
+      SHIFT004: "#10b981",
+      SHIFT005: "#ef4444",
+      SHIFT006: "#0ea5e9",
+      SHIFT007: "#6b7280",
+    };
+
+    let allScheduleData = [];
+    let employees = {};
+    let shifts = {};
+    let currentView = 'cards';
+
+    async function loadCSV(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
+      const text = await res.text();
+      return parseCSV(text);
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let current = [];
+      let value = "";
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (ch === '"' ) {
+          if (inQuotes && text[i + 1] === '"') {
+            value += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          current.push(value.trim());
+          value = "";
+        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (value.length || current.length) {
+            current.push(value.trim());
+            rows.push(current);
+            current = [];
+            value = "";
+          }
+        } else {
+          value += ch;
+        }
+      }
+      if (value.length || current.length) {
+        current.push(value.trim());
+        rows.push(current);
+      }
+      return rows.filter(r => r.length && r.some(v => v !== ""));
+    }
+
+    function toMap(rows) {
+      const [headers, ...data] = rows;
+      const idx = name => headers.indexOf(name);
+      const map = {};
+      for (const row of data) {
+        if (!row.length) continue;
+        const id = row[idx("id")] || row[0];
+        map[id] = Object.fromEntries(headers.map((h, i) => [h, row[i] || ""]));
+      }
+      return map;
+    }
+
+    function parseSchedule(scheduleRows) {
+      const [headers, ...data] = scheduleRows;
+      const idx = name => headers.indexOf(name);
+      const schedule = [];
+      for (const row of data) {
+        if (!row.length) continue;
+        const start = new Date(row[idx("start_datetime")]);
+        const end = new Date(row[idx("end_datetime")]);
+        schedule.push({
+          employee_id: row[idx("employee_id")],
+          shift_id: row[idx("shift_id")],
+          start,
+          end,
+        });
+      }
+      return schedule.sort((a, b) => a.start - b.start);
+    }
+
+    function groupByDate(schedule) {
+      const byDate = {};
+      for (const item of schedule) {
+        const dateKey = item.start.toISOString().slice(0, 10);
+        (byDate[dateKey] = byDate[dateKey] || []).push(item);
+      }
+      Object.values(byDate).forEach(list => list.sort((a, b) => a.start - b.start));
+      return Object.fromEntries(Object.entries(byDate).sort(([a], [b]) => a.localeCompare(b)));
+    }
+
+    function filterSchedule(schedule, filters) {
+      return schedule.filter(item => {
+        if (filters.employee && item.employee_id !== filters.employee) return false;
+        if (filters.shift && item.shift_id !== filters.shift) return false;
+        if (filters.date) {
+          const itemDate = item.start.toISOString().slice(0, 10);
+          if (itemDate !== filters.date) return false;
+        }
+        return true;
+      });
+    }
+
+    function fmtTime(d) {
+      return d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+    }
+    function fmtDate(d) {
+      return d.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric", year: "numeric" });
+    }
+    function fmtDateShort(d) {
+      return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    }
+
+    function renderCardView(filteredSchedule) {
+      const scheduleByDate = groupByDate(filteredSchedule);
+      const container = document.createElement("div");
+      container.className = "grid";
+
+      if (Object.keys(scheduleByDate).length === 0) {
+        container.innerHTML = '<div class="empty-state">No shifts match the selected filters.</div>';
+      } else {
+        for (const [date, entries] of Object.entries(scheduleByDate)) {
+          const day = document.createElement("div");
+          day.className = "day";
+
+          const header = document.createElement("div");
+          header.className = "day-header";
+
+          const title = document.createElement("h2");
+          title.textContent = fmtDate(new Date(date));
+          const subtitle = document.createElement("span");
+          subtitle.textContent = `${entries.length} shift${entries.length !== 1 ? "s" : ""}`;
+
+          header.append(title, subtitle);
+          day.append(header);
+
+          entries.forEach(item => {
+            const emp = employees[item.employee_id] || {};
+            const shift = shifts[item.shift_id] || {};
+            const card = document.createElement("div");
+            card.className = "shift";
+            card.style.setProperty("--color", shiftColors[item.shift_id] || "#d0d7e2");
+
+            const left = document.createElement("div");
+            left.innerHTML = `<strong>${emp.name || item.employee_id}</strong><div class="meta">${shift.name || item.shift_id}</div>`;
+
+            const right = document.createElement("div");
+            right.style.textAlign = "right";
+            right.innerHTML = `<div class="badge">${fmtTime(item.start)} – ${fmtTime(item.end)}</div>
+                               <div class="pill">${shift.duration_hours || "?"}h · ${item.shift_id}</div>`;
+
+            card.append(left, right);
+            day.append(card);
+          });
+
+          container.append(day);
+        }
+      }
+
+      const content = document.getElementById("content");
+      content.innerHTML = "";
+      content.append(container, buildLegend());
+    }
+
+    function renderTimelineView(filteredSchedule) {
+      if (filteredSchedule.length === 0) {
+        const content = document.getElementById("content");
+        content.innerHTML = '<div class="empty-state">No shifts match the selected filters.</div>';
+        return;
+      }
+
+      // Get date range
+      const dates = [...new Set(filteredSchedule.map(s => s.start.toISOString().slice(0, 10)))].sort();
+      if (dates.length === 0) return;
+
+      // Get unique employees
+      const empIds = [...new Set(filteredSchedule.map(s => s.employee_id))].sort();
+      
+      // Group by employee
+      const byEmployee = {};
+      empIds.forEach(id => {
+        byEmployee[id] = filteredSchedule.filter(s => s.employee_id === id);
+      });
+
+      const container = document.createElement("div");
+      container.className = "timeline-container";
+
+      // Header
+      const header = document.createElement("div");
+      header.className = "timeline-header";
+      const headerLabel = document.createElement("div");
+      headerLabel.className = "timeline-header-cell";
+      headerLabel.textContent = "Employee";
+      header.appendChild(headerLabel);
+      
+      dates.forEach(date => {
+        const cell = document.createElement("div");
+        cell.className = "timeline-header-cell";
+        cell.textContent = fmtDateShort(new Date(date));
+        header.appendChild(cell);
+      });
+      container.appendChild(header);
+
+      // Rows
+      empIds.forEach(empId => {
+        const row = document.createElement("div");
+        row.className = "timeline-row";
+        
+        const empCell = document.createElement("div");
+        empCell.className = "timeline-employee";
+        empCell.textContent = employees[empId]?.name || empId;
+        row.appendChild(empCell);
+
+        // Group shifts by date for this employee
+        const shiftsByDate = {};
+        byEmployee[empId].forEach(item => {
+          const dateKey = item.start.toISOString().slice(0, 10);
+          if (!shiftsByDate[dateKey]) shiftsByDate[dateKey] = [];
+          shiftsByDate[dateKey].push(item);
+        });
+
+        dates.forEach(date => {
+          const dayCell = document.createElement("div");
+          dayCell.className = "timeline-day";
+          
+          if (shiftsByDate[date]) {
+            shiftsByDate[date].forEach((item, idx) => {
+              const shift = shifts[item.shift_id] || {};
+              const color = shiftColors[item.shift_id] || "#d0d7e2";
+              
+              // Calculate position and width
+              const dayStart = new Date(date + "T00:00:00");
+              const dayEnd = new Date(date + "T23:59:59");
+              const dayDuration = dayEnd - dayStart;
+              const shiftStart = item.start;
+              const shiftEnd = item.end;
+              
+              const leftPercent = ((shiftStart - dayStart) / dayDuration) * 100;
+              const widthPercent = ((shiftEnd - shiftStart) / dayDuration) * 100;
+              
+              const shiftEl = document.createElement("div");
+              shiftEl.className = "timeline-shift";
+              shiftEl.style.left = `${Math.max(0, leftPercent)}%`;
+              shiftEl.style.width = `${Math.min(100 - leftPercent, widthPercent)}%`;
+              shiftEl.style.top = `${idx * 28 + 4}px`;
+              shiftEl.style.height = "24px";
+              shiftEl.style.background = color;
+              shiftEl.textContent = `${fmtTime(item.start)}-${fmtTime(item.end)}`;
+              shiftEl.title = `${employees[item.employee_id]?.name || item.employee_id} - ${shift.name || item.shift_id} (${fmtTime(item.start)} - ${fmtTime(item.end)})`;
+              
+              dayCell.appendChild(shiftEl);
+            });
+          }
+          
+          row.appendChild(dayCell);
+        });
+
+        container.appendChild(row);
+      });
+
+      const content = document.getElementById("content");
+      content.innerHTML = "";
+      content.appendChild(container);
+    }
+
+    function buildLegend() {
+      const ul = document.createElement("ul");
+      ul.className = "legend";
+      Object.entries(shiftColors).forEach(([id, color]) => {
+        const li = document.createElement("li");
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        dot.style.color = color;
+        li.append(dot, document.createTextNode(id));
+        ul.append(li);
+      });
+      return ul;
+    }
+
+    function populateFilters() {
+      const empSelect = document.getElementById("filterEmployee");
+      const shiftSelect = document.getElementById("filterShift");
+      
+      Object.values(employees).forEach(emp => {
+        const option = document.createElement("option");
+        option.value = emp.id;
+        option.textContent = `${emp.name} (${emp.id})`;
+        empSelect.appendChild(option);
+      });
+
+      Object.values(shifts).forEach(shift => {
+        const option = document.createElement("option");
+        option.value = shift.id;
+        option.textContent = `${shift.name} (${shift.id})`;
+        shiftSelect.appendChild(option);
+      });
+    }
+
+    function updateView() {
+      const filters = {
+        employee: document.getElementById("filterEmployee").value,
+        shift: document.getElementById("filterShift").value,
+        date: document.getElementById("filterDate").value,
+      };
+
+      const filtered = filterSchedule(allScheduleData, filters);
+      
+      if (currentView === 'cards') {
+        renderCardView(filtered);
+      } else {
+        renderTimelineView(filtered);
+      }
+    }
+
+    async function init() {
+      try {
+        const [scheduleRows, employeeRows, shiftRows] = await Promise.all([
+          loadCSV(FILES.schedule),
+          loadCSV(FILES.employees),
+          loadCSV(FILES.shifts),
+        ]);
+        employees = toMap(employeeRows);
+        shifts = toMap(shiftRows);
+        allScheduleData = parseSchedule(scheduleRows);
+
+        populateFilters();
+        
+        // Set default date to first date in schedule
+        if (allScheduleData.length > 0) {
+          const firstDate = allScheduleData[0].start.toISOString().slice(0, 10);
+          document.getElementById("filterDate").value = firstDate;
+        }
+
+        // Event listeners
+        document.getElementById("filterEmployee").addEventListener("change", updateView);
+        document.getElementById("filterShift").addEventListener("change", updateView);
+        document.getElementById("filterDate").addEventListener("change", updateView);
+        
+        document.getElementById("viewCards").addEventListener("click", () => {
+          currentView = 'cards';
+          document.getElementById("viewCards").classList.add("active");
+          document.getElementById("viewTimeline").classList.remove("active");
+          updateView();
+        });
+        
+        document.getElementById("viewTimeline").addEventListener("click", () => {
+          currentView = 'timeline';
+          document.getElementById("viewTimeline").classList.add("active");
+          document.getElementById("viewCards").classList.remove("active");
+          updateView();
+        });
+
+        updateView();
+      } catch (err) {
+        console.error(err);
+        const el = document.getElementById("error");
+        el.textContent = err.message + " — If opened via file:// you may need to run a local server (e.g. `python -m http.server`) to allow fetch of local CSV files.";
+        el.style.display = "block";
+        document.getElementById("content").textContent = "Could not load schedule.";
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+id,name,employee_type,preferred_off_days
+EMP001,John Smith,admin,Monday
+EMP002,Jane Doe,intern,"Saturday,Sunday"
+EMP003,Bob Johnson,Post graduate,Friday
+EMP004,Alice Williams,admin,
+EMP005,Charlie Brown,intern,Sunday
+EMP006,Diana Prince,Post graduate,"Monday,Tuesday"
+EMP007,Edward Norton,admin,Saturday
+EMP008,Fiona Green,intern,
+EMP009,George Black,Post graduate,Sunday
+EMP010,Helen White,admin,"Friday,Saturday"
+

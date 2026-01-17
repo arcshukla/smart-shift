@@ -1,0 +1,321 @@
+{\rtf1\ansi\ansicpg1252\deff0\nouicompat\deflang1033{\fonttbl{\f0\fnil\fcharset0 Aptos Display;}{\f1\fnil Calibri;}{\f2\fnil\fcharset0 Aptos;}{\f3\fnil Aptos;}{\f4\fnil\fcharset0 Consolas;}{\f5\fnil\fcharset2 Symbol;}}
+{\colortbl ;\red15\green71\blue97;\red0\green112\blue32;\red144\green32\blue0;}
+{\*\generator Riched20 10.0.22621}\viewkind4\uc1 
+\pard\keep\keepn\sb360\sa80\cf1\f0\fs40\lang9 SmartShift \f1\endash  Full Product & Technical PRD\par
+
+\pard\sa200\cf0\f2\fs24\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f0\fs32 1. Product Overview\par
+
+\pard\sb180\sa180\cf0\b\f2\fs24 Product Name:\b0  SmartShift\line\b Domain:\b0  Hospital / Medical College Workforce Scheduling\line\b Primary Use Case:\b0  Automated, fair, auditable scheduling of interns (extendable to other hospital roles)\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 Objectives\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\fs24 Ensure 24x7 coverage across departments\par
+{\pntext\f5\'B7\tab}Automatically allocate interns to departments and shifts\par
+{\pntext\f5\'B7\tab}Respect legal, fatigue, and leave constraints\par
+{\pntext\f5\'B7\tab}Enable emergency handling without bias\par
+{\pntext\f5\'B7\tab}Provide full auditability and proactive alerts\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 User Roles\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\b\fs24 Super Admin (Global Admin)\b0\par
+{\pntext\f5\'B7\tab}\b Department Admin\b0\par
+{\pntext\f5\'B7\tab}\b Intern\b0\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f0\fs32 2. Core Concepts\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\b\f2\fs24 Intern Pool:\b0  100\f3\endash\f2 150 interns\par
+{\pntext\f5\'B7\tab}\b Departments:\b0  8\f3\endash\f2 15 departments\par
+{\pntext\f5\'B7\tab}\b Shifts:\b0  4(Emergency), 8(Regular), 12(Half Day), 24(Full Day) hours (configurable, more shifts can be configured)\par
+{\pntext\f5\'B7\tab}\b Department Allocation Horizon:\b0  Typically \b once per year\b0  (can be re-run in exceptional cases)\par
+{\pntext\f5\'B7\tab}\b Shift Scheduling Horizon:\b0  Weekly or monthly (rolling window)\par
+{\pntext\f5\'B7\tab}\b Shift Scheduler Execution:\b0  Runs on a configured day of week\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f0\fs32 3. Functional Modules\par
+\f2\fs28 3.1 Authentication & Authorization\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\fs24 Login using \f4\fs22 loginID\f2\fs24  (registration number) + password\par
+{\pntext\f5\'B7\tab}SMS-based OTP for:\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li1440\sb36\sa36 Login verification (optional)\par
+{\pntext\f5\'B7\tab}Forgot password\par
+{\pntext\f5\'B7\tab}Phone number change\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36 Role-based access control (RBAC)\par
+{\pntext\f5\'B7\tab}JWT-based session management\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 3.2 User Profile & Alert Preferences\par
+
+\pard\keep\keepn\sb80\sa40\i\fs24 User Profile\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\i0 Phone number (mandatory)\par
+{\pntext\f5\'B7\tab}Profile photo (optional)\par
+{\pntext\f5\'B7\tab}Timezone\par
+{\pntext\f5\'B7\tab}Preferred language (future-ready)\par
+
+\pard\keep\keepn\sb80\sa40\cf1\i Alert Preferences\par
+
+\pard\sb180\sa180\cf0\i0 Users can configure: - Alert type - Delivery channel (SMS / In-App) - Timing (immediate, summary, advance notice)\par
+
+\pard\keep\keepn\sb80\sa40\cf1 Intern Alerts\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0 Shift start reminder (X hours before)\par
+{\pntext\f5\'B7\tab}Shift change\par
+{\pntext\f5\'B7\tab}Leave approval/rejection\par
+{\pntext\f5\'B7\tab}Emergency assignment\par
+
+\pard\keep\keepn\sb80\sa40\cf1 Department Admin Alerts\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0 Staffing gap (no / insufficient interns)\par
+{\pntext\f5\'B7\tab}Availability forecast\par
+{\pntext\f5\'B7\tab}Rule violation risk\par
+
+\pard\keep\keepn\sb80\sa40\cf1 Super Admin Alerts\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0 Department understaffed\par
+{\pntext\f5\'B7\tab}Excess intern leaves (payroll impact)\par
+{\pntext\f5\'B7\tab}Scheduler failures\par
+{\pntext\f5\'B7\tab}Compliance violations\par
+
+\pard\sb180\sa180 Critical alerts cannot be disabled.\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 3.3 Department & Admin Management\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\fs24 Super Admin creates departments\par
+{\pntext\f5\'B7\tab}Department Admins are explicitly mapped to departments\par
+{\pntext\f5\'B7\tab}Cross-department administration is blocked by design\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 3.4 Department Allocation Engine (Phase 1)\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\fs24 Assigns interns to departments for \b long-term rotation blocks\b0\par
+{\pntext\f5\'B7\tab}Typical frequency: \b Once per year\b0  (hospital / academic cycle)\par
+{\pntext\f5\'B7\tab}Can be re-run manually by Super Admin in exceptional cases (restructuring, major emergencies)\par
+
+\pard\sb180\sa180\b Allocation considers:\b0  - Department capacity and annual demand - Fair distribution of interns across departments - Continuity of learning exposure\par
+\b Output:\b0  - Locked \f4\fs22 intern_department_rotations\f2\fs24  used as mandatory input for Shift Scheduler\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 3.5 Availability & Leave Management\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\fs24 Interns submit availability (daily/weekly)\par
+{\pntext\f5\'B7\tab}Leave rules:\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li1440\sb36\sa36 Max 2 continuous days\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36 Scheduler blocks assignment on unavailable/leave days\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 3.6 Shift Configuration\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\fs24 Shift templates defined by Super Admin\par
+{\pntext\f5\'B7\tab}Departments configure:\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li1440\sb36\sa36 Shift start/end time\par
+{\pntext\f5\'B7\tab}Required number of interns per shift\par
+{\pntext\f5\'B7\tab}Effective date range\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36 Example:\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li1440\sb36\sa36 Morning (8\f1\endash 4): 6 interns\par
+{\pntext\f5\'B7\tab}\f2 Night (10\f1\endash 6): 2 interns or none\par
+
+\pard\sa200\f2\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 3.7 Scheduling Engines\par
+
+\pard\li480\ri480\sb100\sa100\cf0\fs24 SmartShift uses \b two clearly separated engines\b0  with different cadence and responsibility.\par
+
+\pard\keep\keepn\sb80\sa40\cf1\i Phase 1 \f1\endash  Department Allocation Engine\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\i0\f2 Purpose: Decide \b which intern belongs to which department\b0\par
+{\pntext\f5\'B7\tab}Frequency: \b Once per year\b0  (default)\par
+{\pntext\f5\'B7\tab}Owner: Super Admin\par
+{\pntext\f5\'B7\tab}Output: \f4\fs22 intern_department_rotations\f2\fs24\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb80\sa40\cf1\i Phase 2 \f1\endash  Shift Scheduler\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\i0\f2 Purpose: Decide \b who works which shift and when\b0\par
+{\pntext\f5\'B7\tab}Frequency:\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li1440\sb36\sa36 Weekly (default)\par
+{\pntext\f5\'B7\tab}Monthly (configurable)\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36 Runs automatically on configured weekday\par
+{\pntext\f5\'B7\tab}Generates schedule for next \b 2 weeks or 1 month\b0\par
+
+\pard\sb180\sa180\b Inputs:\b0  - Department shift requirements - Intern availability & leaves - Hard & soft rules - Department Allocation Engine output\par
+\b Outputs:\b0  - Scheduled shifts - Red flags - Alerts\par
+Department Admins can adjust shifts post-run within guardrails.\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 3.8 Rules Engine\par
+
+\pard\keep\keepn\sb80\sa40\i\fs24 Hard Rules (Non-negotiable)\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\i0 No scheduling on leave/unavailable days\par
+{\pntext\f5\'B7\tab}Max consecutive long shifts\par
+{\pntext\f5\'B7\tab}Mandatory rest periods\par
+{\pntext\f5\'B7\tab}Staffing limits per shift\par
+
+\pard\keep\keepn\sb80\sa40\cf1\i Soft Rules\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\i0 Fair distribution of long/night shifts\par
+{\pntext\f5\'B7\tab}Rotation balance\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 3.9 Red Flags, Alerts & Audit\par
+
+\pard\keep\keepn\sb80\sa40\i\fs24 Red Flags Generated When:\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\i0 Shift understaffed\par
+{\pntext\f5\'B7\tab}Rule violation\par
+{\pntext\f5\'B7\tab}Excess leaves\par
+{\pntext\f5\'B7\tab}Emergency overrides\par
+
+\pard\keep\keepn\sb80\sa40\cf1\i Audit Logs\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\i0 Scheduler runs\par
+{\pntext\f5\'B7\tab}Leave approvals\par
+{\pntext\f5\'B7\tab}Shift changes\par
+{\pntext\f5\'B7\tab}Admin overrides\par
+
+\pard\sb180\sa180 Audit logs are immutable.\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f0\fs32 4. Data Schemas (Core)\par
+\f2\fs28 Users\par
+
+\pard\sa200\cf0\f4\fs22 users(\cf2\b id\cf0\b0 , name, login_id, password_hash, \cf2\b role\cf0\b0 , phone_number, is_active)\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f2\fs28 User Profiles\par
+
+\pard\sa200\cf0\f4\fs22 user_profiles(user_id, profile_photo_url, timezone, preferred_language)\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f2\fs28 Departments & Admin Mapping\par
+
+\pard\sa200\cf0\f4\fs22 departments(\cf2\b id\cf0\b0 , name)\line department_admins(user_id, department_id)\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f2\fs28 Intern Rotation\par
+
+\pard\sa200\cf0\f4\fs22 intern_department_rotations(intern_id, department_id, start_date, end_date)\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f2\fs28 Availability & Leave\par
+
+\pard\sa200\cf0\f4\fs22 intern_availability(intern_id, \cf3 date\cf0 , is_available)\line leave_requests(intern_id, start_date, end_date, status)\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f2\fs28 Shift Configuration & Schedule\par
+
+\pard\sa200\cf0\f4\fs22 shift_templates(\cf2\b id\cf0\b0 , duration_hours, is_long_shift)\line department_shift_requirements(department_id, shift_template_id, required_count)\line scheduled_shifts(intern_id, department_id, shift_template_id, shift_date)\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f2\fs28 Scheduler & Alerts\par
+
+\pard\sa200\cf0\f4\fs22 scheduler_runs(run_type, executed_at, status)\line alerts(user_id, alert_type, message, severity)\line red_flags(\cf2\b level\cf0\b0 , reference_id, severity)\par
+\f2\fs24\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f0\fs32 5. Role-Based Site Map\par
+\f2\fs28 Common Pages (All Roles)\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\fs24 Login / Logout\par
+{\pntext\f5\'B7\tab}Forgot Password (SMS OTP)\par
+{\pntext\f5\'B7\tab}User Profile\par
+{\pntext\f5\'B7\tab}Alert Preferences\par
+{\pntext\f5\'B7\tab}Notifications Center\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 Intern Pages\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\fs24 Intern Dashboard\par
+{\pntext\f5\'B7\tab}My Availability\par
+{\pntext\f5\'B7\tab}Leave Requests\par
+{\pntext\f5\'B7\tab}My Schedule (Calendar)\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 Department Admin Pages\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\fs24 Department Dashboard\par
+{\pntext\f5\'B7\tab}Department Demand & Shifts\par
+{\pntext\f5\'B7\tab}Shift Adjustments\par
+{\pntext\f5\'B7\tab}Availability Forecast\par
+{\pntext\f5\'B7\tab}Department Alerts\par
+{\pntext\f5\'B7\tab}Department Audit View\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 Super Admin Pages\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\fs24 Global Dashboard\par
+{\pntext\f5\'B7\tab}Departments Management\par
+{\pntext\f5\'B7\tab}Department Admin Mapping\par
+{\pntext\f5\'B7\tab}Shift Templates\par
+{\pntext\f5\'B7\tab}Scheduler Configuration\par
+{\pntext\f5\'B7\tab}Emergency Mode\par
+{\pntext\f5\'B7\tab}Global Red Flags\par
+{\pntext\f5\'B7\tab}Full Audit Logs\par
+{\pntext\f5\'B7\tab}Payroll Alerts\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f0\fs32 6. Scheduler & Alert Sequence Diagrams\par
+\f2\fs28 6.1 Shift Scheduler Execution (Phase 2)\par
+
+\pard\sa200\cf0\f4\fs22 Scheduler (Cron)\line    |\line    |-- Fetch department shift requirements\line    |-- Fetch intern rotations\line    |-- Fetch availability & leaves\line    |-- Apply rules engine\line    |-- Generate shift assignments (2 weeks)\line    |-- Persist scheduled_shifts\line    |-- Generate red_flags\line    |-- Trigger alerts\line    v\line Dashboards Updated\par
+\f2\fs24\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 6.2 Intern Leave to Schedule Impact\par
+
+\pard\sa200\cf0\f4\fs22 Intern\line   |-- Submit Leave Request\line   v\line Leave Service\line   |-- Validate rules\line   |-- Approve/Reject\line   |-- Update leave_requests\line   |-- Re-evaluate upcoming shifts\line   |-- Generate red flags (if any)\line   |-- Notify Dept Admin & Intern\par
+\f2\fs24\par
+
+\pard\keep\keepn\sb160\sa80\cf1\fs28 6.3 Department Admin Emergency Adjustment\par
+
+\pard\sa200\cf0\f4\fs22 Dept Admin\line   |-- Modify Shift\line   v\line Adjustment Service\line   |-- Validate hard rules\line   |-- Save override\line   |-- Log audit\line   |-- Trigger alerts\par
+\f2\fs24\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f0\fs32 7. Non-Functional Requirements\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\f2\fs24 Secure password hashing (bcrypt)\par
+{\pntext\f5\'B7\tab}SMS OTP delivery\par
+{\pntext\f5\'B7\tab}RBAC enforcement at API & UI\par
+{\pntext\f5\'B7\tab}Scalable to 1000+ users\par
+{\pntext\f5\'B7\tab}Scheduler execution < 10s\par
+{\pntext\f5\'B7\tab}Full auditability\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f0\fs32 8. MVP Scope\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\f2\fs24 Auth & User Profile\par
+{\pntext\f5\'B7\tab}Alert Preferences\par
+{\pntext\f5\'B7\tab}Department & Shift Configuration\par
+{\pntext\f5\'B7\tab}Phase 1 & Phase 2 Allocation\par
+{\pntext\f5\'B7\tab}Role-based dashboards\par
+{\pntext\f5\'B7\tab}Alerts, red flags, audit\par
+
+\pard\sa200\par
+
+\pard\keep\keepn\sb160\sa80\cf1\f0\fs32 9. Future Extensions\par
+
+\pard{\pntext\f5\'B7\tab}{\*\pn\pnlvlblt\pnf5\pnindent360{\pntxtb\'B7}}\fi-360\li720\sb36\sa36\cf0\f2\fs24 Extend to nurses, technicians\par
+{\pntext\f5\'B7\tab}AI-based fatigue prediction\par
+{\pntext\f5\'B7\tab}WhatsApp alerts\par
+{\pntext\f5\'B7\tab}Payroll system integration\par
+
+\pard\sa200\par
+
+\pard\sb180\sa180\b This document is implementation-ready and suitable for architecture review, backlog creation, and leadership pitch.\b0\par
+}
+ 
